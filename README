@@ -1,0 +1,154 @@
+
+# Diabetes Prediction Using Machine Learning
+
+## Final Machine Learning Project – Group 4
+
+- **Course:** ITAI 1371 – Introduction to Machine Learning
+- **Class Section:** 14305
+- **Institution:** Houston City College
+- **Semester:** Fall 2026
+- **Project Type:** Binary Classification
+
+## Group Members
+
+- Member 1: PAtrick Rostand Gandjouon Tchassem
+- Member 2: Anavictoria Cavazos
+- Member 3: Kenneth Russel Kouokam Meli
+- Member 4: Saimi Mubarak Manasiya
+- Member 5: Sayed Hoosini
+
+## 1. Project Overview
+
+The objective of this project is to develop, evaluate, and compare machine learning classification models for diabetes prediction using demographic and medical information.
+
+The target variable represents two possible outcomes:
+
+- **0:** No Diabetes
+- **1:** Diabetes
+
+This project follows the classification methodology specified in the final project guidelines.
+
+## 2. Data Preprocessing
+
+The dataset was corrected based on the professor's midterm feedback, including duplicate record investigation, potential data leakage prevention, and correction of inconsistencies in the engineered `high_bmi` feature.
+
+A dataset of 50,000 records was divided into training, validation, and testing datasets.
+
+| Dataset | Percentage | Original Records |
+|---|---:|---:|
+| Training | 70% | 35,000 |
+| Validation | 15% | 7,500 |
+| Testing | 15% | 7,500 |
+| Total | 100% | 50,000 |
+
+SMOTENC oversampling was applied only to the training dataset to address class imbalance, resulting in 63,880 balanced training records.
+
+The validation and testing datasets retained their original class distributions.
+
+## 3. Machine Learning Models
+
+The following six classification models were trained and evaluated:
+
+1. Logistic Regression
+2. Decision Tree Classifier
+3. Random Forest Classifier
+4. Gradient Boosting Classifier
+5. K-Nearest Neighbors (KNN)
+6. Support Vector Classifier (SVC)
+
+Two additional ensemble models were developed using the three best individual models based on validation F1-scores:
+
+- Soft Voting Ensemble
+- Bayesian Ensemble
+
+A total of eight models were evaluated.
+
+## 4. Evaluation Metrics
+
+The following metrics were used to compare model performance:
+
+- Accuracy
+- Precision
+- Recall
+- F1-Score
+- ROC-AUC
+
+F1-score was selected as the primary comparison metric because of the imbalanced distribution of diabetes cases in the validation and testing datasets.
+
+## 5. Model Performance Results
+
+| Model | Validation F1-Score | Testing F1-Score |
+|---|---:|---:|
+| Gradient Boosting | 0.8131 | **0.8066** |
+| Bayesian Ensemble | **0.8164** | 0.8039 |
+| Soft Voting Ensemble | 0.8090 | 0.8038 |
+| Random Forest | 0.8069 | 0.7975 |
+| Logistic Regression | 0.7288 | 0.7323 |
+| Decision Tree | 0.7130 | 0.7182 |
+| SVC | 0.6863 | 0.6880 |
+| KNN | 0.6800 | 0.6640 |
+
+### Best Performing Testing Model: Gradient Boosting
+
+| Metric | Result |
+|---|---:|
+| Accuracy | 97.01% |
+| Precision | 93.03% |
+| Recall | 71.19% |
+| F1-Score | 0.8066 |
+| ROC-AUC | 0.9783 |
+
+### Key Findings
+
+- Gradient Boosting achieved the highest independent testing F1-score.
+- Bayesian Ensemble achieved the highest validation F1-score.
+- KNN achieved the lowest testing F1-score.
+- The average absolute validation-testing F1-score difference was 0.0075.
+- The ensemble models did not outperform Gradient Boosting on the independent testing dataset.
+
+## 6. Project Deliverables
+
+| File | Description |
+|---|---|
+| [Final ML Notebook](Group4_Diabetes_Final_ML_Project.ipynb) | Model training, validation, ensemble modeling, testing, and performance comparison |
+| [Preprocessing Notebook](Group4_Diabetes_Preprocessing_ITAI1371.ipynb) | Data preprocessing and midterm corrections |
+| [Training Dataset](Group4_Diabetes_Processed_Training.csv) | Balanced training dataset |
+| [Validation Dataset](Group4_Diabetes_Processed_Validation.csv) | Validation dataset |
+| [Testing Dataset](Group4_Diabetes_Processed_Testing.csv) | Independent testing dataset |
+| [Model Comparison](Group4_Model_Comparison.pdf) | Validation and testing performance metrics |
+| [Final Project Report](Group4_Final_Report.pdf) | Project methodology, results, analysis, and conclusion |
+| [Final Presentation](Group4_Final_Presentation.pdf) | Four-slide project presentation |
+| [Reflection Journal](REFLECTION.md) | Individual group member reflections |
+
+## 7. Tools and Technologies
+
+- Python
+- Google Colab
+- Pandas
+- NumPy
+- Scikit-learn
+- Imbalanced-learn
+- Matplotlib
+- GitHub
+
+## 8. How to Run the Project
+
+1. Download the final machine learning notebook and the three CSV datasets.
+2. Open the notebook in Google Colab.
+3. Upload the three CSV datasets to the Colab working directory.
+4. Ensure that the dataset filenames match the filenames used in the notebook.
+5. Select Runtime > Run all to reproduce the model evaluation results.
+
+## 9. Conclusion
+
+This project demonstrated the importance of data preprocessing, class balancing, model training, classification threshold optimization, ensemble learning, and independent model evaluation.
+
+Gradient Boosting achieved the strongest independent testing performance based on F1-score. The results also demonstrated that ensemble models do not necessarily outperform individual classification models.
+
+Although the models achieved high accuracy, further improvements in diabetes detection and external validation would be necessary before considering clinical applications.
+
+---
+
+**Group 4 | ITAI 1371 | Fall 2026**
+
+**Final Project Submission – December 7, 2026**
