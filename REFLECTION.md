@@ -94,6 +94,6 @@ Finding our own classification thresholds was the most practical lesson of the w
 
 We also got to build and compare two types of ensembles using our top three models. Setting up the Soft Voting ensemble (which averages predicted probabilities) and the Bayesian ensemble (which weights models based on their validation performance) was a great exercise. Even though our individual Gradient Boosting model ended up keeping the highest overall testing F1-score of 0.8066, building the Bayesian ensemble showed me how multiple models can collaborate to reduce error rates and make our predictions more stable.
 
-Ultimately, this project made me think about the real-world responsibilities of being a data scientist. Our best-performing model still missed roughly 28.8% of the actual diabetes cases in our testing set. If this model were used in a real clinic today, almost three out of ten diabetic patients would go home undiagnosed. It was a strong reminder that behind these code cells and evaluation tables are real people, and we cannot treat machine learning as just a math game.
+Ultimately, this project helped me understand that machine learning models in a class lab are not perfect. Our best-performing model still has a test recall of 71.19%, which means it misses about 28.8% of the positive diabetes cases in our test dataset. Experiencing this firsthand showed me that classification models have built-in trade-offs, and we have to look closely at metrics like recall instead of just focusing on high overall accuracy.
 
 
