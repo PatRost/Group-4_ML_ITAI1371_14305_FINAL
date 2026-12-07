@@ -85,7 +85,15 @@ importance of working on the model’s performance and seeing the whole process 
 
 ---
 
-## Member 5 – [Full Name]
+## Member 5 – Hashim Sayed Hoosini
+This final stage of our project was a major shift from data cleaning to actual model building. In our midterm, we spent all our time fixing missing values and repairing broken logic like bad BMI labels. This time, our challenge was getting six different classification algorithms to actually work together on our balanced training set. Our class split of 70% train, 15% validation, and 15% test worked perfectly. By keeping the validation and test sets completely separate before we used SMOTENC on our training data, we kept our evaluations honest and avoided any accidental data leaks.
 
-### Individual Reflection
+Evaluating the individual models showed me that accuracy is a terrible metric for healthcare. For instance, when we first ran our models, standard classifiers like Logistic Regression and KNN had high overall accuracy but very poor precision. They were basically guessing "healthy" for almost everyone because of the original class imbalance. Random Forest and Gradient Boosting performed much better. This taught me that in medical machine learning, finding the minority class (the sick patients) is what actually matters, even if it means sacrificing a little bit of overall accuracy.
+
+Finding our own classification thresholds was the most practical lesson of the whole lab. Normally, models use a default 0.5 probability cutoff to make a decision. When we manually tested different thresholds on our validation set, we saw our F1-scores improve significantly. For our top model, Gradient Boosting, shifting the threshold to 0.65 helped us balance precision and recall. It showed me that tuning model thresholds is just as important as tuning model parameters if you want to make predictions that are useful in a real hospital.
+
+We also got to build and compare two types of ensembles using our top three models. Setting up the Soft Voting ensemble (which averages predicted probabilities) and the Bayesian ensemble (which weights models based on their validation performance) was a great exercise. Even though our individual Gradient Boosting model ended up keeping the highest overall testing F1-score of 0.8066, building the Bayesian ensemble showed me how multiple models can collaborate to reduce error rates and make our predictions more stable.
+
+Ultimately, this project made me think about the real-world responsibilities of being a data scientist. Our best-performing model still missed roughly 28.8% of the actual diabetes cases in our testing set. If this model were used in a real clinic today, almost three out of ten diabetic patients would go home undiagnosed. It was a strong reminder that behind these code cells and evaluation tables are real people, and we cannot treat machine learning as just a math game.
+
 
