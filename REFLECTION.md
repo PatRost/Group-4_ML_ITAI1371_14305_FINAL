@@ -97,6 +97,22 @@ dataset is different, which means that what may work for one model may not work 
 importance of working on the model’s performance and seeing the whole process of machine learning and how to properly use or work with it. 
 
 
----
+## Member 5- Saimi Manasiya
+
+### Individual Reflection
+
+Working on this final machine learning project helped me understand how machine learning can be used to solve real-world problems, especially in the healthcare field. Before this project, I had a basic understanding of machine learning, but working with the diabetes dataset helped me understand how data is used to train models and make predictions.
+
+One of the most important things I learned was that data preparation plays a major role in machine learning. If the data contains errors, missing values, or incorrect information, it can affect the results of the model. I also learned that preparing the data properly is just as important as selecting the right machine learning algorithm.
+
+Another thing I learned was the difference between accuracy, precision, recall, and F1-score. Initially, I thought that a model with higher accuracy was always better. However, this project helped me understand that accuracy does not tell the complete story. Since our project was about predicting diabetes, identifying people who actually have diabetes was very important. Missing a positive case could have serious consequences.
+
+I also learned how changing the classification threshold can affect the predictions. Our project used a threshold of 0.65 for Gradient Boosting, which helped improve its F1-score. This helped me understand that machine learning models can be adjusted to achieve a better balance between identifying positive cases and avoiding incorrect predictions.
+
+Another interesting part of the project was comparing different machine learning models. We learned that combining multiple models does not always guarantee better results. Gradient Boosting achieved the highest testing F1-score of 0.8066, with an accuracy of 97.01%. However, it still missed some actual diabetes cases. This showed me that even a model with high accuracy has limitations and should not be considered perfect.
+
+Overall, this project improved my understanding of how machine learning works in practical situations. I learned that choosing the right model, preparing data correctly, evaluating results, and understanding the limitations of predictions are all important parts of the machine learning process.
+
+In future projects, I would like to improve my practical knowledge of machine learning algorithms, understand the coding process better, and learn how to build models that produce more reliable predictions. This project gave me a better understanding of machine learning and how it can be useful in solving real-world problems.
 
 
