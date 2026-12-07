@@ -32,15 +32,29 @@ In future projects, I would focus more on reducing false negatives, investigatin
 
 ---
 
-## Member 2 – [Full Name]
+## Member 2 – Kenneth Kouokam
 
-### Individual Reflection
+The part of this project that stayed with me was seeing two numbers describe the same model so differently. Gradient Boosting got 97.01% of the test predictions right, but it still missed about 29 out of every 100 records labeled as diabetes-positive. Most of the records were negative, so the model could make a lot of correct predictions while still missing positive cases. When I look at a result like this again, my first question will be, “Which cases did it get wrong?”
+
+I also have a better understanding of what a classification threshold does. In our project, the group chose a threshold of 0.65 for Gradient Boosting using the validation data. I found it helpful to think about a record with a score of 0.60. At the usual cutoff of 0.50, the model would classify it as positive. At 0.65, it would classify the same record as negative. Its score stayed the same, but the decision changed. That example helped me understand how adjusting a cutoff can reduce false alarms while also missing some positive cases.
+
+The difference between validation and testing became clearer to me when I saw that two models placed first. The Bayesian Ensemble had the highest validation F1-score, while Gradient Boosting had the highest test F1-score at 0.8066. Both results make sense because they come from different sets of records. Validation gave the group a place to compare options and choose settings. Keeping the test data separate meant we could see how those choices held up on examples the group hadn’t used to make them.
+
+If I continued this project, I’d start with the positive cases the model missed. I’d want to know whether many of their scores fell just below 0.65 or whether the model gave them very low scores. That distinction would help me decide what to investigate next. Cases close to the cutoff would give me a reason to study the threshold more closely on validation data. Cases far below it would make me look more carefully at what the model had learned from the available features.
 
 ---
 
-## Member 3 – [Full Name]
+## Member 3 – Hashim Sayed Hoosini
 
-### Individual Reflection
+This final stage of our project was a major shift from data cleaning to actual model building. In our midterm, we spent all our time fixing missing values and repairing broken logic like bad BMI labels. This time, our challenge was getting six different classification algorithms to actually work together on our balanced training set. Our class split of 70% train, 15% validation, and 15% test worked perfectly. By keeping the validation and test sets completely separate before we used SMOTENC on our training data, we kept our evaluations honest and avoided any accidental data leaks.
+
+Evaluating the individual models showed me that accuracy is a terrible metric for healthcare. For instance, when we first ran our models, standard classifiers like Logistic Regression and KNN had high overall accuracy but very poor precision. They were basically guessing "healthy" for almost everyone because of the original class imbalance. Random Forest and Gradient Boosting performed much better. This taught me that in medical machine learning, finding the minority class (the sick patients) is what actually matters, even if it means sacrificing a little bit of overall accuracy.
+
+Finding our own classification thresholds was the most practical lesson of the whole lab. Normally, models use a default 0.5 probability cutoff to make a decision. When we manually tested different thresholds on our validation set, we saw our F1-scores improve significantly. For our top model, Gradient Boosting, shifting the threshold to 0.65 helped us balance precision and recall. It showed me that tuning model thresholds is just as important as tuning model parameters if you want to make predictions that are useful in a real hospital.
+
+We also got to build and compare two types of ensembles using our top three models. Setting up the Soft Voting ensemble (which averages predicted probabilities) and the Bayesian ensemble (which weights models based on their validation performance) was a great exercise. Even though our individual Gradient Boosting model ended up keeping the highest overall testing F1-score of 0.8066, building the Bayesian ensemble showed me how multiple models can collaborate to reduce error rates and make our predictions more stable.
+
+And finally, this project was a great learning experience that showed me how machine learning models can help make predictions in the real world. Our final model achieved an outstanding accuracy of 97.01% and an F1-score of 0.8066. Seeing these strong results on our testing set was very encouraging, and it taught me how useful classification metrics are for verifying model quality.
 
 ---
 
@@ -85,14 +99,4 @@ importance of working on the model’s performance and seeing the whole process 
 
 ---
 
-## Member 5 – Hashim Sayed Hoosini
-This final stage of our project was a major shift from data cleaning to actual model building. In our midterm, we spent all our time fixing missing values and repairing broken logic like bad BMI labels. This time, our challenge was getting six different classification algorithms to actually work together on our balanced training set. Our class split of 70% train, 15% validation, and 15% test worked perfectly. By keeping the validation and test sets completely separate before we used SMOTENC on our training data, we kept our evaluations honest and avoided any accidental data leaks.
-
-Evaluating the individual models showed me that accuracy is a terrible metric for healthcare. For instance, when we first ran our models, standard classifiers like Logistic Regression and KNN had high overall accuracy but very poor precision. They were basically guessing "healthy" for almost everyone because of the original class imbalance. Random Forest and Gradient Boosting performed much better. This taught me that in medical machine learning, finding the minority class (the sick patients) is what actually matters, even if it means sacrificing a little bit of overall accuracy.
-
-Finding our own classification thresholds was the most practical lesson of the whole lab. Normally, models use a default 0.5 probability cutoff to make a decision. When we manually tested different thresholds on our validation set, we saw our F1-scores improve significantly. For our top model, Gradient Boosting, shifting the threshold to 0.65 helped us balance precision and recall. It showed me that tuning model thresholds is just as important as tuning model parameters if you want to make predictions that are useful in a real hospital.
-
-We also got to build and compare two types of ensembles using our top three models. Setting up the Soft Voting ensemble (which averages predicted probabilities) and the Bayesian ensemble (which weights models based on their validation performance) was a great exercise. Even though our individual Gradient Boosting model ended up keeping the highest overall testing F1-score of 0.8066, building the Bayesian ensemble showed me how multiple models can collaborate to reduce error rates and make our predictions more stable.
-
-And finally, this project was a great learning experience that showed me how machine learning models can help make predictions in the real world. Our final model achieved an outstanding accuracy of 97.01% and an F1-score of 0.8066. Seeing these strong results on our testing set was very encouraging, and it taught me how useful classification metrics are for verifying model quality.
 
