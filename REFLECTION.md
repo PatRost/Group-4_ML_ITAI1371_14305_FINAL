@@ -44,9 +44,44 @@ In future projects, I would focus more on reducing false negatives, investigatin
 
 ---
 
-## Member 4 – [Full Name]
+## Member 4 – Anavictoria Cavazos
 
 ### Individual Reflection
+
+Working with the diabetes dataset helped me see many aspects of machine learning when working with data. I see how your data has to be 
+good for your model to be good, and the data can be the line between a good model and a model that needs to be improved. Going more in 
+depth, I understood more about the definition of terms and how they function or are performed in this dataset. For instance, f1-score 
+combines precision and recall, giving a better idea of when showing the score, how well the model actually is when predicting. It balances 
+positive case detection with false positive prevention. Then, high recall means very few positive cases are missed, and low precision 
+means many of the positive predictions are actually false positives. In addition, this dataset helped me see how logistic regression can 
+often give a false positive, meaning it shows moderate risk scores to those who were actually healthy. Then gradient boosting is seen that 
+can actually learn from past mistakes and, by that adjusting itself to predict better. Emphasizing the idea that for this dataset gradient 
+boosting was a better use than logistic regression.
+
+Moving on to threshold, it sets the rule for the percentage that counts as ‘yes’ the person has diabetes. By default, this number is set 
+at 50%, but once that number was raised to  65% and 90%, with 65 being for gradient boosting and 90 for logistic regression. This change 
+was seen in the number of the f1-scores as they improved, showing a higher number. 
+
+In our dataset, once that change was made in step 5, the f1-score for logistic regression went from .58 to .73, it improved. The same 
+occurred with gradient boosting, but since it was already better at separating positive and negative cases, it did not need to be raised 
+as much, with its F1-score coming later in step 7, improving  from .76 to .8066.
+Now, although these improvements were made, and gradient boosting ended with a 97.01% accuracy, it still missed approximately 28.81% of 
+actual diabetes cases, meaning that in a technical sense it would not be the best fit in real-world clinical setting. Now this was 
+previously mentioned in our assignment, but I reiterate it because I want to emphasize what it teaches and shows. The idea it shows is 
+that even though we chose this dataset for the final, when it comes to the real world and especially in the medical area and other fields 
+that are serious, we want to be careful with our model’s accuracy and want to make sure it is really good because otherwise we can leave a 
+huge gap for error and use a poor model where there is no room for mistakes.
+
+Another key takeaway was seen in steps 6-8 had to do with combining the models. The results show how complexity is not always parallel to 
+the idea that more is better since the ensemble methods did not necessarily beat the single model. Furthermore when comparing the 
+validation and testing results it was seen that there was an F1-socre gap of only 0.0075. This shows me the importance of keeping testing 
+data away to prevent data leakage and how it can be a benefit to the consistency of the model as well as seeing how well it actually 
+performs. 
+
+Overall, working with and analyzing the parts used for this dataset showed me how a model can be improved; it also showed me that every 
+dataset is different, which means that what may work for one model may not work for another. With that being said, I now see the 
+importance of working on the model’s performance and seeing the whole process of machine learning and how to properly use or work with it. 
+
 
 ---
 
